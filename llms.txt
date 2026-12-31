@@ -1,10 +1,11 @@
 # blood-playground
 
-> Loopback-only Blood editor with local compiler and browser Wasm worker. Independent community local candidate, not released.
+> Loopback-only Blood editor with local compiler and browser Wasm worker. Independent experimental community project.
 
 ## Reference
 - [README](README.md)
 - [Implementation](server.py)
+- [Manifest](package.blood)
 - [Agent skill](skills/blood-playground/SKILL.md)
 - [Security](SECURITY.md)
 
