@@ -1,0 +1,14 @@
+namespace blood_playground_example
+
+/// A minimal runnable playground example; frontend is JavaScript/Python.
+pub fn greeting() -> str {
+    "Hello from Blood WASI\n"
+}
+
+pub fn main() -> u8 {
+    if greeting() == "Hello from Blood WASI\n" { 0 } else { 1 }
+}
+
+test "example contract" {
+    assert greeting() == "Hello from Blood WASI\n"
+}
