@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blood Playground — Unofficial local Wasm editor</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="brand"><span class="mark" aria-hidden="true">◆</span><div><strong>Blood Playground</strong><small>Local compiler · WebAssembly</small></div></div><span class="local">Local only</span></header>
+<main>
+<div class="intro"><div><h1>Write. Compile. Run.</h1><p>Explore Blood v0.0.28 on your own machine. The compiler runs locally and the resulting Wasm runs in a browser worker.</p></div><button id="run" type="button">Run code <span aria-hidden="true">▶</span></button></div>
+<div class="workspace">
+<section><div class="bar"><label for="code">main.blood</label><button id="open" class="secondary" type="button">Open file</button><input id="file" type="file" accept=".blood,text/plain" hidden><button id="save" class="secondary" type="button">Save source</button><button id="reset" class="secondary" type="button">Reset example</button></div>
+<textarea id="code" spellcheck="false" autocomplete="off" aria-label="Blood source code">namespace play
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("Hello from Blood Wasm\n")?
+}
+</textarea></section>
+<section><div class="bar"><span>Output</span><button id="stop" class="secondary" disabled type="button">Stop worker</button></div><pre id="out" role="log" aria-live="polite">Ready. Select Run code to compile.</pre><div id="status" role="status">Idle</div></section>
+</div>
+<p class="notice">Use trusted source only. This is an unofficial, experimental local playground, not a public compilation service or security sandbox. Only stdout, stderr and process exit are supported by this minimal WASI adapter.</p>
+</main>
+</body></html>

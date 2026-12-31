@@ -1,2 +1,38 @@
-# blood-playground
-Unofficial local Blood browser IDE and experimental WebAssembly runtime.
+# blood-playground — Loopback-only Blood editor with local compiler and browser Wasm worker
+
+**Loopback-only Blood editor with local compiler and browser Wasm worker.** Independent community project maintained by [@CodesbyFebin](https://github.com/CodesbyFebin). Part of the [Blood Programming Language organization](https://github.com/blood-programming-language), not an official upstream project.
+
+Status: experimental local v0.2.0 upgrade candidate. Blood-native code targets compiler 0.0.28. GitHub publication and remote CI are separate gates.
+
+## Verify
+
+```sh
+python3 -m unittest -v test.py test_http.py
+```
+
+## Open IDE
+
+```sh
+python3 server.py
+```
+
+Open http://127.0.0.1:8787 in a browser. Edit or open local Blood files, save the source, build and run output in a dedicated Web Worker with a five-second stop budget. Compiler prerequisites: Blood 0.0.28, clang/lld, Python and Node for integration tests.
+
+## When to use
+
+| Question | Answer |
+|---|---|
+| What does this project do? | Loopback-only Blood editor with local compiler and browser Wasm worker. |
+| Where is the implementation? | [server.py](server.py). |
+| Is this production-ready? | No. Local trusted source only, not a public hosted compiler; minimal WASI. |
+
+## Reference
+
+- [Extended usage guide](GUIDE.md)
+- [Agent instructions](skills/blood-playground/SKILL.md)
+- [Machine-readable index](llms.txt)
+- [Security policy](SECURITY.md)
+- [Upstream Blood](https://github.com/anomalyco/blood)
+- [Support the maintainer](https://github.com/sponsors/CodesbyFebin)
+
+MIT license; upstream vendored components keep their original notices.
